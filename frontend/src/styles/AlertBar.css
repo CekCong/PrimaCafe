@@ -1,0 +1,37 @@
+.alert-bar {
+  padding: 12px;
+  margin-bottom: 12px;
+
+  border-radius: 8px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* error */
+.alert-bar.error {
+  background-color: #ffe5e5;
+  color: #d00000;
+}
+
+/* success */
+.alert-bar.success {
+  background-color: #e5ffe5;
+  color: #00a000;
+}
+
+/* close button */
+.alert-close {
+  width: auto;
+  padding: 0 4px;
+
+  border: none;
+  background: transparent !important;
+
+  color: inherit;
+
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
