@@ -2,6 +2,10 @@
 
 Prima Cafe is a full-stack cafe ordering and operations system. Customers can create an account, browse the menu, manage a cart, and place orders, while staff can manage orders, payments, customer accounts, and product availability from a dedicated dashboard.
 
+## Live Website
+
+**[Open Prima Cafe](https://prima-cafe.vercel.app/)**
+
 ## Tech Stack
 
 ### Frontend
@@ -171,7 +175,7 @@ The root [`vercel.json`](vercel.json) describes the frontend and backend service
    ```env
    DATABASE_URL=your-production-postgres-connection-string
    JWT_SECRET=your-production-random-secret
-   FRONTEND_URLS=https://your-project.vercel.app
+   FRONTEND_URLS=https://prima-cafe.vercel.app
    NODE_ENV=production
    COOKIE_SAME_SITE=lax
    VITE_API_URL=/api
