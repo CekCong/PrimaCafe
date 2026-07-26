@@ -75,9 +75,18 @@ Run [`database/schema.sql`](database/schema.sql) in your PostgreSQL database. Th
 
 The staff table is not seeded by the schema. Add a staff account with a bcrypt-hashed password before using the staff portal.
 
-### 3. Configure the backend
+### 3. Configure the environment files
 
-Create a `.env` file in the project root:
+The project can use two environment files locally:
+
+| File | Used by | Purpose | Required locally? |
+| --- | --- | --- | --- |
+| `.env` | Express backend | Stores the database connection, authentication secret, CORS settings, and server configuration | Yes |
+| `frontend/.env.local` | Vite frontend | Overrides the URL used by the browser to contact the backend API | No; the app already defaults to `http://localhost:5000/api` |
+
+#### Root `.env` — backend configuration
+
+Create `.env` in the project root, next to this README:
 
 ```env
 DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
@@ -89,17 +98,29 @@ NODE_ENV=development
 COOKIE_SAME_SITE=lax
 ```
 
-`FRONTEND_URLS` accepts a comma-separated list when more than one frontend origin is needed. Do not commit the `.env` file.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Full PostgreSQL/Supabase connection string used by the Express API |
+| `JWT_SECRET` | Secret used to sign and verify member and staff login tokens |
+| `FRONTEND_URLS` | Browser origins allowed to call the API; separate multiple origins with commas |
+| `BACKEND_HOST` | Network address on which the local Express server listens |
+| `BACKEND_PORT` | Port used by the local Express server |
+| `NODE_ENV` | Selects development or production behaviour, including secure cookie handling |
+| `COOKIE_SAME_SITE` | Controls whether authentication cookies can be sent across sites |
 
-### 4. Configure the frontend
+Do not commit the root `.env` because it contains secrets.
 
-Create `frontend/.env.local`:
+#### `frontend/.env.local` — optional frontend override
+
+The frontend already uses `http://localhost:5000/api` by default, so this file is not required for the standard local setup. Create `frontend/.env.local` only if the backend runs at a different URL:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-### 5. Install dependencies
+Variables beginning with `VITE_` are included in the browser bundle and must never contain passwords, database connection strings, JWT secrets, or other private values. Keep `.env.local` out of source control as a local configuration file.
+
+### 4. Install dependencies
 
 ```bash
 cd backend
@@ -109,7 +130,7 @@ cd ../frontend
 npm ci
 ```
 
-### 6. Start the application
+### 5. Start the application
 
 Open two terminals from the project root.
 
@@ -131,21 +152,21 @@ Open [http://localhost:5173](http://localhost:5173). The staff portal is availab
 
 ## Useful Commands
 
-| Command | Location | Purpose |
-| --- | --- | --- |
-| `npm run dev` | `frontend/` | Start the Vite development server |
-| `npm run build` | `frontend/` | Type-check and build the frontend |
-| `npm run lint` | `frontend/` | Run ESLint |
-| `npm run dev` | `backend/` | Start the API with Node watch mode |
-| `npm start` | `backend/` | Start the API normally |
-| `npm test` | `backend/` | Run the backend tests |
+| Command         | Location    | Purpose                            |
+| --------------- | ----------- | ---------------------------------- |
+| `npm run dev`   | `frontend/` | Start the Vite development server  |
+| `npm run build` | `frontend/` | Type-check and build the frontend  |
+| `npm run lint`  | `frontend/` | Run ESLint                         |
+| `npm run dev`   | `backend/`  | Start the API with Node watch mode |
+| `npm start`     | `backend/`  | Start the API normally             |
+| `npm test`      | `backend/`  | Run the backend tests              |
 
 ## Deploy to Vercel
 
 The root [`vercel.json`](vercel.json) describes the frontend and backend services and routes `/api/*` requests to the Express backend. The frontend's [`frontend/vercel.json`](frontend/vercel.json) provides the single-page application fallback used by React Router.
 
 1. Import the repository into Vercel and use the repository root as the project directory.
-2. Add the following environment variables in **Project Settings → Environment Variables**:
+2. Add the following environment variables in **Project Settings → Environment Variables**. These replace the local `.env` files after deployment; do not upload either file to Vercel:
 
    ```env
    DATABASE_URL=your-production-postgres-connection-string
@@ -155,6 +176,8 @@ The root [`vercel.json`](vercel.json) describes the frontend and backend service
    COOKIE_SAME_SITE=lax
    VITE_API_URL=/api
    ```
+
+   The backend reads `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URLS`, `NODE_ENV`, and `COOKIE_SAME_SITE`. Vite reads `VITE_API_URL` while building the frontend. Vercel provides the host and port for the deployed server, so `BACKEND_HOST` and `BACKEND_PORT` are only needed for local development.
 
 3. Deploy the project.
 4. After Vercel assigns the production domain, ensure that exact origin is included in `FRONTEND_URLS`, then redeploy if it changed.
