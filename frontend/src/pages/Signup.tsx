@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./Signup.css";
 import "../styles/AlertBar.css";
 import api from "../api/axios";
+import { isAxiosError } from "axios";
 
 function Signup() {
   const [phone, setPhone] = useState("");
@@ -75,10 +76,12 @@ function Signup() {
         setConfirmPassword("");
         setName("");
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(
         "Signup failed:",
-        error.response?.data?.message || error.message,
+        isAxiosError(error)
+          ? error.response?.data?.message || error.message
+          : error,
       );
       setMessage("Signup failed. Please try again.");
       setMessageType("error");
@@ -87,7 +90,13 @@ function Signup() {
 
   return (
     <div className="signup-container">
-      <h2>Sign Up Page</h2>
+      <div className="auth-card-heading">
+        <span aria-hidden="true">✦</span>
+        <div>
+          <h2>Join Prima Cafe</h2>
+          <p>Create an account and start earning rewards.</p>
+        </div>
+      </div>
 
       {message && (
         <div className={`alert-bar ${messageType}`}>
@@ -98,12 +107,21 @@ function Signup() {
         </div>
       )}
 
-      <input
-        type="text"
-        placeholder="Phone Number (8 digits XXXXXXXX)"
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-      />
+      <div className="signup-phone-input">
+        <span aria-hidden="true">+65</span>
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          aria-label="Phone number"
+          maxLength={8}
+          placeholder="8-digit phone number"
+          value={phone}
+          onChange={(event) =>
+            setPhone(event.target.value.replace(/\D/g, "").slice(0, 8))
+          }
+        />
+      </div>
 
       <input
         type="password"
@@ -126,7 +144,7 @@ function Signup() {
         onChange={(e) => setName(e.target.value)}
       />
 
-      <button onClick={handleSignup}>Sign up</button>
+      <button onClick={handleSignup}>Create account</button>
     </div>
   );
 }

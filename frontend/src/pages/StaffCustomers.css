@@ -1,0 +1,354 @@
+.staff-customers-view h2,
+.customer-edit-heading h3,
+.customer-account-summary h3 {
+  margin: 0;
+  color: #4b2e1d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.staff-customer-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+.staff-customer-heading h2 {
+  font-size: 31px;
+}
+
+.staff-customer-heading > div > span {
+  display: block;
+  margin-top: 7px;
+  color: #876e5d;
+  font-size: 13px;
+}
+
+.customer-search-form {
+  width: min(100%, 390px);
+}
+
+.customer-search-form label,
+.customer-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #604331;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.customer-search-form > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.customer-search-form input,
+.customer-edit-form input,
+.customer-edit-form select,
+.points-deduction-form input,
+.cash-top-up-form input {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d8c2ad;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: #4b2e1d;
+  font: inherit;
+}
+
+.customer-search-form input {
+  flex: 1;
+}
+
+.customer-edit-form select {
+  width: 100%;
+  min-height: 42px;
+  background-color: #fffdf9;
+  color: #4b2e1d;
+  color-scheme: light;
+  -webkit-text-fill-color: #4b2e1d;
+}
+
+.customer-edit-form select option {
+  background-color: #fffdf9;
+  color: #4b2e1d;
+}
+
+.customer-search-form input:focus,
+.customer-edit-form input:focus,
+.customer-edit-form select:focus,
+.points-deduction-form input:focus,
+.cash-top-up-form input:focus {
+  outline: 3px solid rgba(192, 132, 77, 0.18);
+  border-color: #b87842;
+}
+
+.customer-search-form button,
+.save-customer-button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #69432c;
+  color: #fffaf2;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.customer-search-form button:disabled,
+.save-customer-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.customer-account-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.customer-account-summary,
+.customer-edit-form,
+.points-deduction-form,
+.cash-top-up-form,
+.customer-search-empty {
+  border: 1px solid #e2d1bf;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 7px 18px rgba(84, 52, 32, 0.06);
+}
+
+.customer-account-summary {
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.customer-avatar {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  margin: 0 auto 13px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b97947, #69432c);
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.customer-account-summary > p {
+  margin: 5px 0 10px;
+  color: #927968;
+  font-size: 13px;
+}
+
+.customer-tier-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid #d4ad84;
+  border-radius: 999px;
+  background: #f8e8d5;
+  color: #75482d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.customer-account-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 22px 0 17px;
+  border-top: 1px solid #eee1d3;
+  border-bottom: 1px solid #eee1d3;
+}
+
+.customer-account-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 5px;
+}
+
+.customer-account-stats > div + div {
+  border-left: 1px solid #eee1d3;
+}
+
+.customer-account-stats span,
+.customer-account-summary small {
+  color: #927968;
+  font-size: 10px;
+}
+
+.customer-account-stats strong {
+  color: #69432c;
+  font-size: 18px;
+}
+
+.customer-edit-form {
+  padding: 24px;
+}
+
+.customer-edit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 21px;
+}
+
+.customer-edit-heading h3 {
+  font-size: 22px;
+}
+
+.customer-edit-heading > span {
+  color: #927968;
+  font-size: 11px;
+}
+
+.customer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.customer-form-grid .tier-field {
+  grid-column: 1 / -1;
+}
+
+.save-customer-button {
+  display: block;
+  margin: 22px 0 0 auto;
+}
+
+.points-deduction-form,
+.cash-top-up-form {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  align-items: end;
+  gap: 15px;
+  padding: 20px 24px;
+}
+
+.points-deduction-form h3,
+.cash-top-up-form h3 {
+  margin: 0;
+  color: #4b2e1d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.points-deduction-form > div > span,
+.cash-top-up-form > div > span {
+  display: block;
+  margin-top: 5px;
+  color: #927968;
+  font-size: 11px;
+}
+
+.points-deduction-form label,
+.cash-top-up-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #604331;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.points-deduction-form button {
+  padding: 11px 14px;
+  border: 1px solid #b26a60;
+  border-radius: 9px;
+  background: #fff3f1;
+  color: #923d33;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.points-deduction-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cash-top-up-form button {
+  padding: 11px 14px;
+  border: 1px solid #7ca581;
+  border-radius: 9px;
+  background: #eff7ef;
+  color: #35633a;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.cash-top-up-form button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+
+.customer-search-empty {
+  padding: 55px 25px;
+  border-style: dashed;
+  color: #876e5d;
+  text-align: center;
+}
+
+.staff-customer-error,
+.staff-customer-success {
+  padding: 11px 14px;
+  margin-bottom: 17px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.staff-customer-error {
+  border: 1px solid #dfa9a3;
+  background: #fff3f1;
+  color: #9d342b;
+}
+
+.staff-customer-success {
+  border: 1px solid #a8c9aa;
+  background: #eff7ef;
+  color: #35633a;
+}
+
+@media (max-width: 780px) {
+  .staff-customer-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-search-form {
+    width: 100%;
+  }
+
+  .customer-account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .points-deduction-form,
+  .cash-top-up-form {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .customer-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-form-grid .tier-field {
+    grid-column: auto;
+  }
+
+  .points-deduction-form,
+  .cash-top-up-form {
+    grid-template-columns: 1fr;
+  }
+}

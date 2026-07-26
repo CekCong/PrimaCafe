@@ -1,37 +1,36 @@
 .page-layout {
-  display: flex;
   height: 100vh;
+  display: flex;
+  background: #fbf4ea;
 }
 
-/* LEFT SIDEBAR */
-.sidebar {
-  width: 240px;
-  background: white;
-  border-right: 1px solid #ddd;
-
-  padding: 20px;
-}
-
-/* MIDDLE MENU SECTION */
 .menu-section {
+  min-width: 0;
   flex: 1;
-
-  padding: 25px;
-
+  padding: 30px;
   overflow-y: auto;
-
-  background: #fafafa;
+  background:
+    radial-gradient(circle at 95% 5%, rgba(197, 139, 84, 0.12), transparent 24%),
+    #fbf4ea;
 }
 
-/* RIGHT ORDER PANEL */
 .cart-section {
-  width: 320px;
-
-  background: white;
-
-  border-left: 1px solid #ddd;
-
-  padding: 20px;
-
+  width: 370px;
+  min-width: 370px;
+  padding: 22px;
   overflow-y: auto;
+  border-left: 1px solid #e6d7c7;
+  background: #fffdf9;
+}
+
+@media (max-width: 1150px) {
+  .menu-section {
+    padding: 22px;
+  }
+
+  .cart-section {
+    width: 330px;
+    min-width: 330px;
+    padding: 16px;
+  }
 }

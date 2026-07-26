@@ -6,7 +6,7 @@ import "../styles/AlertBar.css";
 //prop type
 type Member = {
   id: number;
-  phone: string;
+  phone: string | number;
   name: string;
   balance: number;
   points: number;
@@ -50,7 +50,13 @@ function Login({ onLogin }: LoginProps) {
   };
   return (
     <div className="log-in-container">
-      <h2>Login Page</h2>
+      <div className="auth-card-heading">
+        <span aria-hidden="true">☕</span>
+        <div>
+          <h2>Welcome back</h2>
+          <p>Sign in and pick up where you left off.</p>
+        </div>
+      </div>
 
       {message && (
         <div className={`alert-bar ${messageType}`}>
@@ -76,7 +82,7 @@ function Login({ onLogin }: LoginProps) {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button onClick={handleLogin}>Login</button>
+      <button onClick={handleLogin}>Sign in</button>
     </div>
   );
 }

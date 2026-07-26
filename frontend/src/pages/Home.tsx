@@ -2,11 +2,12 @@
 import Menu from "../components/Menu";
 import SideBar from "../components/SideBar";
 import OrderPanel from "../components/OrderPanel";
+import type { OrderSummary } from "../api/orderService";
 import "./Home.css";
 
 type Member = {
   id: number;
-  phone: string;
+  phone: string | number;
   name: string;
   balance: number;
   points: number;
@@ -17,9 +18,15 @@ type Member = {
 //libraries
 import { useState } from "react";
 
-function Home({ member }: { member: Member }) {
+type HomeProps = {
+  member: Member;
+  onLogout: () => void;
+};
+
+function Home({ member, onLogout }: HomeProps) {
   const [selectedCategory, setSelectedCategory] = useState("Hot Beverages");
   const [refreshCart, setRefreshCart] = useState(false);
+  const [latestOrder, setLatestOrder] = useState<OrderSummary | null>(null);
   return (
     <div className="page-layout">
       <SideBar setSelectedCategory={setSelectedCategory} />
@@ -27,13 +34,19 @@ function Home({ member }: { member: Member }) {
       <main className="menu-section">
         <Menu
           selectedCategory={selectedCategory}
-          member={member}
           setRefreshCart={setRefreshCart}
         />
       </main>
 
       <aside className="cart-section">
-        <OrderPanel member={member} refreshCart={refreshCart} />
+        <OrderPanel
+          member={member}
+          onLogout={onLogout}
+          refreshCart={refreshCart}
+          setRefreshCart={setRefreshCart}
+          latestOrder={latestOrder}
+          setLatestOrder={setLatestOrder}
+        />
       </aside>
     </div>
   );
