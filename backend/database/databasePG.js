@@ -9,12 +9,12 @@ const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
   throw new Error(
-    "Missing DATABASE_URL. Copy a Supabase Postgres connection string into the root .env file.",
+    "Missing DATABASE_URL. Add your Neon Postgres connection string to the root .env file.",
   );
 }
 
-// Use the complete connection string supplied by Supabase. It contains the
-// database host, port, user, password, and SSL settings needed by node-postgres.
+// Neon connection strings include the host, user, password, database, and
+// required TLS settings. The pooled endpoint is suitable for this API's pool.
 const pool = new Pool({
   connectionString,
 });
