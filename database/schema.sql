@@ -1,4 +1,4 @@
-﻿CREATE TABLE products(
+CREATE TABLE products(
 	id INT PRIMARY KEY,
 	name VARCHAR(30) UNIQUE NOT NULL,
 	description TEXT NOT NULL,

@@ -20,7 +20,7 @@ Prima Cafe is a full-stack cafe ordering and operations system. Customers can cr
 
 - Node.js 22+
 - Express 5
-- PostgreSQL with `pg` (designed for a Supabase Postgres database)
+- Neon Postgres with `pg`
 - JSON Web Tokens stored in HTTP-only cookies
 - bcrypt password hashing
 - Helmet, CORS, rate limiting, and Morgan request logging
@@ -28,7 +28,7 @@ Prima Cafe is a full-stack cafe ordering and operations system. Customers can cr
 ### Deployment
 
 - Vercel
-- Supabase/PostgreSQL for the hosted database
+- Neon Postgres for the hosted database
 
 ## Functionalities
 
@@ -64,7 +64,7 @@ Prima Cafe is a full-stack cafe ordering and operations system. Customers can cr
 
 - [Node.js](https://nodejs.org/) 22.12 or newer
 - npm
-- A PostgreSQL database (a Supabase Postgres project can be used)
+- A Neon Postgres database
 
 ### 1. Clone the repository
 
@@ -93,7 +93,7 @@ The project can use two environment files locally:
 Create `.env` in the project root, next to this README:
 
 ```env
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+DATABASE_URL=postgresql://USER:PASSWORD@NEON_HOST/DATABASE?sslmode=require&channel_binding=require
 JWT_SECRET=replace-with-a-long-random-secret
 FRONTEND_URLS=http://localhost:5173
 BACKEND_HOST=127.0.0.1
@@ -104,7 +104,7 @@ COOKIE_SAME_SITE=lax
 
 | Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Full PostgreSQL/Supabase connection string used by the Express API |
+| `DATABASE_URL` | Full Neon Postgres connection string used by the Express API |
 | `JWT_SECRET` | Secret used to sign and verify member and staff login tokens |
 | `FRONTEND_URLS` | Browser origins allowed to call the API; separate multiple origins with commas |
 | `BACKEND_HOST` | Network address on which the local Express server listens |
