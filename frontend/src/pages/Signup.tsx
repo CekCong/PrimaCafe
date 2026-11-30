@@ -77,13 +77,15 @@ function Signup() {
         setName("");
       }
     } catch (error: unknown) {
+      const errorMessage = isAxiosError(error)
+        ? error.response?.data?.message || error.message
+        : "Signup failed. Please try again.";
+
       console.error(
         "Signup failed:",
-        isAxiosError(error)
-          ? error.response?.data?.message || error.message
-          : error,
+        errorMessage,
       );
-      setMessage("Signup failed. Please try again.");
+      setMessage(errorMessage);
       setMessageType("error");
     }
   };
